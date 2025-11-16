@@ -1,1 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaymentRahmat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-blue: #60a5fa;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e40af;
+            --blue-gradient: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background efek partikel */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 40px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-30px, 60px) rotate(180deg);
+            }
+            75% {
+                transform: translate(10px, 20px) rotate(270deg);
+            }
+        }
+
+        /* Background efek gelombang */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" fill="%231e40af33"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" /></svg>');
+            background-size: 1200px 100px;
+            animation: wave 12s linear infinite;
+            z-index: -1;
+        }
+
+        .wave2 {
+            bottom: 10px;
+            animation: wave 10s linear infinite;
+            opacity: 0.5;
+        }
+
+        .wave3 {
+            bottom: 20px;
+            animation: wave 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background: var(--blue-gradient);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-header i {
+            font-size: 1.8rem;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(30, 64, 175, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--blue-gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .qris-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qris-image {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--blue-gradient);
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background efek partikel -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Background efek gelombang -->
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://img1.pixhost.to/images/10208/661567088_awang.jpg" alt="Logo" class="logo">
+            </div>
+            <h1>PAYMENT RAHMAT</h1>
+            <p>Pilih metode pembayaran yang paling nyaman untuk Anda</p>
+        </header>
+
+        <div class="payment-methods">
+            <!-- DANA Payment Method -->
+            <div class="payment-card">
+                <div class="card-header">
+                    <i class="fas fa-wallet"></i>
+                    <h2>DANA</h2>
+                </div>
+                <div class="card-content">
+                    <div class="payment-info">
+                        <span class="payment-number" id="dana-number">085779606277</span>
+                        <button class="btn btn-primary" id="copy-dana">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <p>Transfer ke nomor DANA di atas untuk menyelesaikan pembayaran Anda.</p>
+                </div>
+            </div>
+
+            <!-- GOPAY Payment Method -->
+            <div class="payment-card">
+                <div class="card-header">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h2>GOPAY</h2>
+                </div>
+                <div class="card-content">
+                    <div class="payment-info">
+                        <span class="payment-number" id="gopay-number">083843937237</span>
+                        <button class="btn btn-primary" id="copy-gopay">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <p>Transfer ke nomor GOPAY di atas untuk menyelesaikan pembayaran Anda.</p>
+                </div>
+            </div>
+
+            <!-- QRIS Payment Method -->
+            <div class="payment-card">
+                <div class="card-header">
+                    <i class="fas fa-qrcode"></i>
+                    <h2>QRIS</h2>
+                </div>
+                <div class="card-content">
+                    <div class="qris-container">
+                        <img src="https://files.catbox.moe/wranyx.jpg" alt="QR Code Pembayaran" class="qris-image">
+                    </div>
+                    <button class="btn btn-secondary" id="download-qris">
+                        <i class="fas fa-download"></i> Download QRIS
+                    </button>
+                    <p style="margin-top: 15px;">Scan QR code di atas untuk melakukan pembayaran.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Nomor berhasil disalin!</span>
+    </div>
+
+    <footer>
+        <p></p>
+    </footer>
+
+    <script>
+        // Fungsi untuk membuat partikel background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 60 + 10;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text, notificationText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(notificationText);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+                showNotification('Gagal menyalin nomor');
+            });
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = notification.querySelector('span');
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fungsi untuk mengunduh QRIS
+        function downloadQRIS() {
+            const qrImageUrl = 'https://files.catbox.moe/wranyx.jpg';
+            const link = document.createElement('a');
+            link.href = qrImageUrl;
+            link.download = 'qris-payment.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showNotification('QRIS berhasil diunduh!');
+        }
+
+        // Event listeners
+        document.getElementById('copy-dana').addEventListener('click', () => {
+            const danaNumber = document.getElementById('dana-number').textContent;
+            copyToClipboard(danaNumber, 'Nomor DANA berhasil disalin!');
+        });
+
+        document.getElementById('copy-gopay').addEventListener('click', () => {
+            const gopayNumber = document.getElementById('gopay-number').textContent;
+            copyToClipboard(gopayNumber, 'Nomor GOPAY berhasil disalin!');
+        });
+
+        document.getElementById('download-qris').addEventListener('click', downloadQRIS);
+
+        // Inisialisasi partikel saat halaman dimuat
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
